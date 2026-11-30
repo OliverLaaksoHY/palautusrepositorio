@@ -44,13 +44,13 @@ test_cases = [
 ]
 
 
-def play_game(p1_points, p2_points):
-    game = TennisGame("player1", "player2")
+def play_game(p1_points, p2_points, player1_name="player1", player2_name="player2"):
+    game = TennisGame(player1_name, player2_name)
     for i in range(max(p1_points, p2_points)):
         if i < p1_points:
-            game.won_point("player1")
+            game.won_point(player1_name)
         if i < p2_points:
-            game.won_point("player2")
+            game.won_point(player2_name)
     return game
 
 
@@ -60,3 +60,15 @@ class TestTennis(unittest.TestCase):
             (p1_points, p2_points, score) = test_case
             game = play_game(p1_points, p2_points)
             self.assertEqual(score, game.get_score())
+
+    def test_score_uses_player_names(self):
+        game = play_game(4, 3, "Alice", "Bob")
+        self.assertEqual("Advantage Alice", game.get_score())
+
+        game = play_game(5, 3, "Alice", "Bob")
+        self.assertEqual("Win for Alice", game.get_score())
+
+    def test_unknown_player_raises(self):
+        game = TennisGame("Alice", "Bob")
+        with self.assertRaises(ValueError):
+            game.won_point("Eve")
