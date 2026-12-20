@@ -12,6 +12,9 @@ class KiviPaperiSakset:
             tuomari.kirjaa_siirto(ekan_siirto, tokan_siirto)
             print(tuomari)
 
+            if tuomari.peli_ohi():
+                break
+
             ekan_siirto = self._ensimmaisen_siirto()
             tokan_siirto = self._toisen_siirto(ekan_siirto)
             self._viimeisen_siirron_jalkeen(ekan_siirto, tokan_siirto)

@@ -14,6 +14,9 @@ class Tuomari:
         else:
             self.tokan_pisteet = self.tokan_pisteet + 1
 
+    def peli_ohi(self):
+        return self.ekan_pisteet >= 5 or self.tokan_pisteet >= 5
+
     def __str__(self):
         return f"Pelitilanne: {self.ekan_pisteet} - {self.tokan_pisteet}\nTasapelit: {self.tasapelit}"
 

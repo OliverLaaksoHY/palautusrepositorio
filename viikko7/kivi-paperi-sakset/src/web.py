@@ -53,6 +53,9 @@ def _pelaa_kierros(peli, ekan_siirto, tokan_siirto):
     )
     if peli["tyyppi"] == "c":
         peli["tekoaly"].aseta_siirto(ekan_siirto)
+    if peli["tuomari"].peli_ohi():
+        peli["peli_ohi"] = True
+        peli["viestit"].append("Peli päättyi: viisi voittoa saavutettu.")
 
 
 @app.route("/", methods=["GET"])
