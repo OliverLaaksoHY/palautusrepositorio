@@ -22,5 +22,10 @@
 - Browser `Fill Secret` needs `$password` (no braces); `${password}` will not work. Robot keyword matching is case- and space-insensitive, but arguments still need two or more spaces after the keyword.
 - Generated Robot artifacts (`output.xml`, `log.html`, `report.html`, `browser/`, `playwright-log.txt`) are gitignored; do not commit them.
 
+## `viikko7/kivi-paperi-sakset`
+- `uv` project (Python 3.14). Run from its directory: `cd viikko7/kivi-paperi-sakset && uv run python src/index.py` (interactive CLI; no tests).
+- Reuse existing code; do not reimplement game logic. Game flow lives in `src/kivi_paperi_sakset.py` (`KiviPaperiSakset.pelaa` + `Tuomari`); mode classes only override `_toisen_siirto`/`_viimeisen_siirron_jalkeen`. New modes are wired via `src/pelitehdas.py` and `src/index.py`.
+- If running on macOS, do not use port 5000 (reserved by the system) for any local service.
+
 ## Repo-local config
 - `viikko2/nhl-reader/opencode.json` is gitignored and contains a live API key. Never print, copy, or commit it.
