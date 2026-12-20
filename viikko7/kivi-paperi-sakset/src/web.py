@@ -48,9 +48,9 @@ def _siirto_nimi(siirto):
 
 def _voittaja_teksti(peli):
     tuomari = peli["tuomari"]
-    if tuomari.ekan_pisteet >= 5:
+    if tuomari.ekan_pisteet >= 3 and tuomari.ekan_pisteet - tuomari.tokan_pisteet >= 2:
         return "Sinä voitit pelin!"
-    if tuomari.tokan_pisteet >= 5:
+    if tuomari.tokan_pisteet >= 3 and tuomari.tokan_pisteet - tuomari.ekan_pisteet >= 2:
         return "Vastustaja voitti pelin!"
     return "Peli päättyi virheelliseen siirtoon."
 
@@ -64,7 +64,7 @@ def _pelaa_kierros(peli, ekan_siirto, tokan_siirto):
         peli["tekoaly"].aseta_siirto(ekan_siirto)
     if peli["tuomari"].peli_ohi():
         peli["peli_ohi"] = True
-        peli["viestit"].append("Peli päättyi: viisi voittoa saavutettu.")
+        peli["viestit"].append("Peli päättyi: voittoehdot täyttyivät.")
 
 
 @app.route("/", methods=["GET"])
