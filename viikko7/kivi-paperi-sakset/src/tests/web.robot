@@ -4,6 +4,13 @@ Suite Setup     Open And Configure Browser
 Suite Teardown  Close Browser
 Test Setup      Go To Home Page
 
+*** Keywords ***
+Play PvP Round
+    [Arguments]  ${ekan_siirto}  ${tokan_siirto}
+    Click  button >> text=${ekan_siirto}
+    Get Text  body  *=  Toisen pelaajan vuoro
+    Click  button >> text=${tokan_siirto}
+
 *** Test Cases ***
 Home Page Shows Game Mode Choices
     Get Text  body  *=  Kivi-paperi-sakset
@@ -32,6 +39,34 @@ Player Vs Player Hides First Move Until Second Move
     Click  button >> text=Sakset
     Get Text  body  *=  Sinä: kivi | Vastustaja: sakset
     Get Text  body  *=  Pelitilanne: 1 - 0
+
+Game Does Not End At Three Wins Without Two Point Lead
+    Click  button >> text=Pelaaja vs pelaaja
+    Play PvP Round  Kivi  Sakset
+    Play PvP Round  Sakset  Kivi
+    Play PvP Round  Kivi  Sakset
+    Play PvP Round  Sakset  Kivi
+    Play PvP Round  Kivi  Sakset
+    Get Text  body  *=  Pelitilanne: 3 - 2
+    Get Text  body  not contains  Peli päättyi: voittoehdot täyttyivät.
+
+Game Ends When Player Has Three Wins And Two Point Lead
+    Click  button >> text=Pelaaja vs pelaaja
+    Play PvP Round  Kivi  Sakset
+    Play PvP Round  Kivi  Sakset
+    Play PvP Round  Kivi  Sakset
+    Get Text  body  *=  Pelitilanne: 3 - 0
+    Get Text  body  *=  Sinä voitit pelin!
+    Get Text  body  *=  Peli päättyi
+
+Game Ends When Opponent Has Three Wins And Two Point Lead
+    Click  button >> text=Pelaaja vs pelaaja
+    Play PvP Round  Sakset  Kivi
+    Play PvP Round  Sakset  Kivi
+    Play PvP Round  Sakset  Kivi
+    Get Text  body  *=  Pelitilanne: 0 - 3
+    Get Text  body  *=  Vastustaja voitti pelin!
+    Get Text  body  *=  Peli päättyi
 
 Better AI Game Registers A Round
     Click  button >> text=Parannettua tekoälyä vastaan
