@@ -46,6 +46,15 @@ def _siirto_nimi(siirto):
     return {"k": "kivi", "p": "paperi", "s": "sakset"}.get(siirto, siirto)
 
 
+def _voittaja_teksti(peli):
+    tuomari = peli["tuomari"]
+    if tuomari.ekan_pisteet >= 5:
+        return "Sinä voitit pelin!"
+    if tuomari.tokan_pisteet >= 5:
+        return "Vastustaja voitti pelin!"
+    return "Peli päättyi virheelliseen siirtoon."
+
+
 def _pelaa_kierros(peli, ekan_siirto, tokan_siirto):
     peli["tuomari"].kirjaa_siirto(ekan_siirto, tokan_siirto)
     peli["viestit"].append(
@@ -66,7 +75,8 @@ def index():
         "index.html",
         peli=peli,
         tuomari=tuomari,
-        viestit=peli["viestit"] if peli else [],
+        viestit=list(reversed(peli["viestit"])) if peli else [],
+        voittaja=_voittaja_teksti(peli) if peli and peli["peli_ohi"] else None,
     )
 
 

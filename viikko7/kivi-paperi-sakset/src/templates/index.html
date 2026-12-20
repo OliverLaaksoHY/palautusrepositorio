@@ -49,9 +49,9 @@
       <p class="score">Pelitilanne: {{ tuomari.ekan_pisteet }} - {{ tuomari.tokan_pisteet }} (tasapelit: {{ tuomari.tasapelit }})</p>
 
       {% if peli.peli_ohi %}
-        <p class="virhe"><strong>Peli päättyi.</strong> Jompikumpi saavutti 5 voittoa tai siirto oli virheellinen.</p>
+        <p class="virhe"><strong>Peli päättyi.</strong> {{ voittaja }}</p>
       {% elif peli.tyyppi == 'a' and peli.odottaa_toista %}
-        <p><strong>Toisen pelaajan vuoro.</strong> Ensimmäinen siirto on piilotettu.</p>
+        <p><strong>Toisen pelaajan vuoro.</strong> Ensimmäisen pelaajan siirto vastaanotettu.</p>
         <form action="{{ url_for('siirto') }}" method="post">
           <div class="row">
             <button type="submit" name="siirto" value="k">Kivi</button>
@@ -60,7 +60,7 @@
           </div>
         </form>
       {% else %}
-        <p><strong>{% if peli.tyyppi == 'a' %}Ensimmäisen pelaajan siirto{% else %}Valitse siirtosi{% endif %}</strong></p>
+        <p><strong>{% if peli.tyyppi == 'a' %}Ensimmäisen pelaajan vuoro.{% else %}Valitse siirtosi{% endif %}</strong></p>
         <form action="{{ url_for('siirto') }}" method="post">
           <div class="row">
             <button type="submit" name="siirto" value="k">Kivi</button>
