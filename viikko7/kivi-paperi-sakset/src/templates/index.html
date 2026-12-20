@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="fi">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Kivi-paperi-sakset</title>
+    <style>
+      body { font-family: sans-serif; max-width: 720px; margin: 2rem auto; padding: 0 1rem; line-height: 1.4; }
+      h1, h2 { margin-bottom: 0.5rem; }
+      .card { border: 1px solid #ccc; border-radius: 8px; padding: 1rem; margin: 1rem 0; }
+      .row { display: flex; gap: 0.5rem; flex-wrap: wrap; margin: 0.5rem 0; }
+      button { padding: 0.6rem 1rem; cursor: pointer; }
+      .muted { color: #555; }
+      .score { font-size: 1.1rem; font-weight: bold; }
+      ul { padding-left: 1.2rem; }
+      .viesti { margin: 0.25rem 0; }
+      .virhe { color: #900; }
+      form { margin: 0; }
+    </style>
+  </head>
+  <body>
+    <h1>Kivi-paperi-sakset</h1>
+
+    <div class="card">
+      <h2>Valitse pelimuoto</h2>
+      <form action="{{ url_for('aloita') }}" method="post">
+        <div class="row">
+          <button type="submit" name="tyyppi" value="a">Pelaaja vs pelaaja</button>
+          <button type="submit" name="tyyppi" value="b">Tekoälyä vastaan</button>
+          <button type="submit" name="tyyppi" value="c">Parannettua tekoälyä vastaan</button>
+        </div>
+      </form>
+      <p class="muted">Uuden pelin aloitus nollaa edellisen pelin.</p>
+    </div>
+
+    {% if peli %}
+    <div class="card">
+      <h2>Peli käynnissä</h2>
+      <p class="muted">
+        {% if peli.tyyppi == 'a' %}
+          Muoto: Pelaaja vs pelaaja
+        {% elif peli.tyyppi == 'b' %}
+          Muoto: Tekoälyä vastaan
+        {% else %}
+          Muoto: Parannettua tekoälyä vastaan
+        {% endif %}
+      </p>
+
+      <p class="score">Pelitilanne: {{ tuomari.ekan_pisteet }} - {{ tuomari.tokan_pisteet }} (tasapelit: {{ tuomari.tasapelit }})</p>
+
+      {% if peli.peli_ohi %}
+        <p class="virhe"><strong>Peli päättyi.</strong> Virheellinen siirto tai peli lopetettiin.</p>
+      {% elif peli.tyyppi == 'a' and peli.odottaa_toista %}
+        <p><strong>Toisen pelaajan vuoro.</strong> Ensimmäinen siirto on piilotettu.</p>
+        <form action="{{ url_for('siirto') }}" method="post">
+          <div class="row">
+            <button type="submit" name="siirto" value="k">Kivi</button>
+            <button type="submit" name="siirto" value="p">Paperi</button>
+            <button type="submit" name="siirto" value="s">Sakset</button>
+          </div>
+        </form>
+      {% else %}
+        <p><strong>{% if peli.tyyppi == 'a' %}Ensimmäisen pelaajan siirto{% else %}Valitse siirtosi{% endif %}</strong></p>
+        <form action="{{ url_for('siirto') }}" method="post">
+          <div class="row">
+            <button type="submit" name="siirto" value="k">Kivi</button>
+            <button type="submit" name="siirto" value="p">Paperi</button>
+            <button type="submit" name="siirto" value="s">Sakset</button>
+          </div>
+        </form>
+      {% endif %}
+
+      <form action="{{ url_for('lopeta') }}" method="post" style="margin-top: 1rem;">
+        <button type="submit">Lopeta peli</button>
+      </form>
+    </div>
+
+    <div class="card">
+      <h2>Kierrokset</h2>
+      {% if viestit %}
+        <ul>
+          {% for viesti in viestit %}
+            <li class="viesti">{{ viesti }}</li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        <p class="muted">Ei vielä kierroksia.</p>
+      {% endif %}
+      <p class="muted">Virheellinen siirto (muu kuin k/p/s) lopettaa pelin, kuten CLI-versiossa.</p>
+    </div>
+    {% else %}
+    <div class="card">
+      <p class="muted">Ei käynnissä olevaa peliä. Valitse pelimuoto yllä.</p>
+    </div>
+    {% endif %}
+  </body>
+</html>
